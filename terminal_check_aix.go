@@ -1,9 +1,9 @@
-// +build !appengine,!js,!windows,aix
+// +build aix
 
 package logrus
 
-import "io"
+import (
+	"golang.org/x/sys/unix"
+)
 
-func checkIfTerminal(w io.Writer) bool {
-	return false
-}
+const ioctlReadTermios = unix.TCGETS
